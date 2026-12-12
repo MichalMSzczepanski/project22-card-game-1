@@ -1,0 +1,17 @@
+# test_configuration.yml — lokalne, testowe wartości domyślne (NIE sekrety produkcyjne).
+#
+# Spring Boot nie wczytuje tego pliku automatycznie (nazwa nie pasuje do wzorca
+# application*.yml) — trzeba go podać explicite przy starcie:
+#
+#   ./mvnw spring-boot:run -Dspring-boot.run.arguments="--spring.config.additional-location=classpath:/test_configuration.yml"
+#
+# albo z jara:
+#   java -jar target/*.jar --spring.config.additional-location=classpath:/test_configuration.yml
+#
+# To tylko wygoda do lokalnego testowania (np. żeby /admin miało od razu konto operatora
+# bez ręcznego ustawiania zmiennych środowiskowych). Na realnym deploymencie prawdziwe
+# dane wchodzą przez zmienne środowiskowe (DEPLOY.md) — nigdy przez ten plik.
+
+operator:
+  bootstrap-username: testadmin
+  bootstrap-password: testadmin123
