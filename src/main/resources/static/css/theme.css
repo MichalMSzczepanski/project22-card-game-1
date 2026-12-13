@@ -1,0 +1,210 @@
+/* Karciana Gra — wizualna tożsamość gracza (telefon + TV). Granat + pomarańcz/żółty,
+   Baloo 2 (nagłówki) + Inter (treść) — celowo inne niż czerń/biel i Helvetica konkurencji. */
+
+:root {
+    --kg-bg: #15172B;
+    --kg-surface: #23264A;
+    --kg-surface-light: #FFF8EF;
+    --kg-surface-light-hover: #FFEFD9;
+    --kg-ink: #F4F2FF;
+    --kg-ink-dark: #1F1B2E;
+    --kg-muted: #AEB1D4;
+    --kg-muted-2: #8B8FAE;
+    --kg-accent: #F8961E;
+    --kg-accent-hover: #F3722C;
+    --kg-accent2: #F9C74F;
+
+    --kg-player-1: #F94144;
+    --kg-player-2: #F3722C;
+    --kg-player-3: #F8961E;
+    --kg-player-4: #F9844A;
+    --kg-player-5: #F9C74F;
+    --kg-player-6: #90BE6D;
+    --kg-player-7: #43AA8B;
+    --kg-player-8: #4D908E;
+    --kg-player-9: #577590;
+    --kg-player-10: #277DA1;
+
+    /* Bootstrap integration — retinting via its own CSS variable API (no Sass rebuild). */
+    --bs-body-bg: var(--kg-bg);
+    --bs-body-color: var(--kg-ink);
+    --bs-primary: var(--kg-accent);
+    --bs-primary-rgb: 248, 150, 30;
+    --bs-warning: var(--kg-accent2);
+    --bs-warning-rgb: 249, 199, 79;
+    --bs-dark: var(--kg-surface);
+    --bs-dark-rgb: 35, 38, 74;
+    --bs-border-color: #343860;
+    --bs-secondary-color: var(--kg-muted);
+    --bs-tertiary-color: var(--kg-muted-2);
+    --bs-border-radius: 0.9rem;
+    --bs-border-radius-sm: 0.6rem;
+    --bs-border-radius-lg: 1.25rem;
+    --bs-font-sans-serif: 'Inter', system-ui, -apple-system, sans-serif;
+    --bs-link-color: var(--kg-accent2);
+    --bs-link-color-rgb: 249, 199, 79;
+    --bs-link-hover-color: var(--kg-accent);
+    --bs-link-hover-color-rgb: 248, 150, 30;
+}
+
+body {
+    min-height: 100vh;
+    padding-bottom: 2rem;
+}
+
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 700;
+}
+
+.btn {
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 700;
+    border-radius: var(--bs-border-radius-pill);
+}
+
+.btn-primary {
+    --bs-btn-color: var(--kg-ink-dark);
+    --bs-btn-bg: var(--kg-accent);
+    --bs-btn-border-color: var(--kg-accent);
+    --bs-btn-hover-color: var(--kg-ink-dark);
+    --bs-btn-hover-bg: var(--kg-accent-hover);
+    --bs-btn-hover-border-color: var(--kg-accent-hover);
+    --bs-btn-active-color: var(--kg-ink-dark);
+    --bs-btn-active-bg: var(--kg-accent-hover);
+    --bs-btn-active-border-color: var(--kg-accent-hover);
+    --bs-btn-disabled-color: var(--kg-ink-dark);
+    --bs-btn-disabled-bg: var(--kg-accent);
+    --bs-btn-disabled-border-color: var(--kg-accent);
+    --bs-btn-focus-shadow-rgb: 248, 150, 30;
+}
+
+.btn-warning {
+    --bs-btn-color: var(--kg-ink-dark);
+    --bs-btn-bg: var(--kg-accent2);
+    --bs-btn-border-color: var(--kg-accent2);
+    --bs-btn-hover-color: var(--kg-ink-dark);
+    --bs-btn-hover-bg: var(--kg-accent-hover);
+    --bs-btn-hover-border-color: var(--kg-accent-hover);
+    --bs-btn-active-color: var(--kg-ink-dark);
+    --bs-btn-active-bg: var(--kg-accent-hover);
+    --bs-btn-active-border-color: var(--kg-accent-hover);
+}
+
+/* .btn-outline-dark reads badly on a dark page (dark text/border on dark bg) — flip it to light. */
+.btn-outline-dark {
+    --bs-btn-color: var(--kg-ink);
+    --bs-btn-border-color: var(--bs-border-color);
+    --bs-btn-hover-color: var(--kg-ink-dark);
+    --bs-btn-hover-bg: var(--kg-ink);
+    --bs-btn-hover-border-color: var(--kg-ink);
+    --bs-btn-active-color: var(--kg-ink-dark);
+    --bs-btn-active-bg: var(--kg-ink);
+    --bs-btn-active-border-color: var(--kg-ink);
+}
+
+/* Pytanie — karta prowadzącego (było: czarno-białe "black card" jak u konkurencji). */
+.black-card {
+    background: var(--kg-surface);
+    color: var(--kg-ink);
+    border-radius: var(--bs-border-radius-lg);
+    padding: 1.5rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    box-shadow: 0 .5rem 1.5rem rgba(0, 0, 0, .35);
+}
+
+.black-card::before {
+    content: "PYTANIE";
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    color: var(--kg-accent2);
+    margin-bottom: .5rem;
+}
+
+.leader-screen {
+    background: linear-gradient(135deg, var(--kg-surface), #1b1d3a);
+    color: var(--kg-ink);
+    border-radius: var(--bs-border-radius-lg);
+}
+
+/* Karta-odpowiedź do wyboru — ciepła "papierowa" karta, nie czarno-biały przycisk. */
+.card-btn {
+    text-align: left;
+    white-space: normal;
+    background: var(--kg-surface-light);
+    color: var(--kg-ink-dark);
+    border: none;
+    border-radius: var(--bs-border-radius-lg);
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+}
+
+.card-btn:hover, .card-btn:focus {
+    background: var(--kg-surface-light-hover);
+    color: var(--kg-ink-dark);
+}
+
+.players .me {
+    font-weight: 700;
+    color: var(--kg-accent2);
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .55; }
+}
+
+/* Ekran TV */
+.code {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 4rem;
+    font-weight: 800;
+    letter-spacing: .3rem;
+    color: var(--kg-accent2);
+}
+
+.scoreboard .list-group-item {
+    background: transparent;
+    color: var(--kg-ink);
+    font-size: 1.5rem;
+    border-color: var(--bs-border-color);
+}
+
+.leader-badge {
+    color: var(--kg-accent2);
+}
+
+/* Kolory graczy — jedna z max 10 barw na gracza (awatar, obwódka), spójna sekwencja
+   zamiast losowych kolorów. Patrz GameViewModel.PlayerRow#colorIndex. */
+.player-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 999px;
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 700;
+    font-size: .85rem;
+    flex: none;
+    color: var(--kg-ink-dark);
+}
+
+.player-color-1 { background: var(--kg-player-1); color: #fff; }
+.player-color-2 { background: var(--kg-player-2); color: #fff; }
+.player-color-3 { background: var(--kg-player-3); }
+.player-color-4 { background: var(--kg-player-4); }
+.player-color-5 { background: var(--kg-player-5); }
+.player-color-6 { background: var(--kg-player-6); }
+.player-color-7 { background: var(--kg-player-7); color: #fff; }
+.player-color-8 { background: var(--kg-player-8); color: #fff; }
+.player-color-9 { background: var(--kg-player-9); color: #fff; }
+.player-color-10 { background: var(--kg-player-10); color: #fff; }

@@ -41,6 +41,7 @@ Java 17, Spring Boot 4.1.2, Maven · Thymeleaf **bez JS** (meta-refresh co 3 s) 
 - Deployment: VPS ze stałą ceną + Cloudflare Tunnel; **żadnych usług pay-per-use**.
 - Docelowo Postgres + Flyway. Komunikacja zostaje polling (bez WebSocketów).
 - Bez danych osobowych autora w kodzie i konfiguracji.
+- Wizualna tożsamość gracza (telefon + TV) — zrobiona: ciemny motyw (granat, nie czerń), akcent pomarańcz/żółty, Baloo 2 (nagłówki) + Inter (treść), świadomie inne niż czarno-białe karty/Helvetica konkurencji (FORMAL.md). Wspólny `static/css/theme.css` (retinting Bootstrapa przez jego CSS-owe zmienne, bez przebudowy Sass) + `templates/fragments/head.html` (`th:replace` zamiast kopiowania linków CDN po szablonach). 10-kolorowa paleta gracza (awatar z inicjałem) liczona w `GameViewModel.PlayerRow#colorIndex` (indeks w `activePlayers()` modulo 10) — widok tylko wyświetla, nie liczy. Panel admina (`/admin`) zostaje przy domyślnym Bootstrapie — to narzędzie operatora, nie ekran gracza.
 
 ## Oszczędzanie tokenów
 - Nie czytaj całego README ani wszystkich plików naraz — tylko sekcje/pliki dotyczące zadania.

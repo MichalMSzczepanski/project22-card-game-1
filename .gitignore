@@ -1,6 +1,9 @@
 HELP.md
 target/
 /data/
+
+### Lokalne sekrety — nigdy w repo (CODING.md) ###
+src/main/resources/application-local.yaml
 .mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/

@@ -61,8 +61,11 @@ public record GameViewModel(
         String announcementBanner
 ) {
 
-    public record PlayerRow(String id, String nickname, int points, boolean leader, boolean me) {
+    public record PlayerRow(String id, String nickname, int points, boolean leader, boolean me, int colorIndex) {
     }
+
+    /** Count of `.player-color-N` CSS classes in theme.css — avatar colors cycle through this many. */
+    private static final int PLAYER_COLOR_COUNT = 10;
 
     public record HandCard(Long id, String text) {
     }
@@ -85,13 +88,18 @@ public record GameViewModel(
         Round round = game.getCurrentRound();
         Optional<Player> me = Optional.ofNullable(currentPlayerId).flatMap(game::findPlayer).filter(p -> !p.isLeft());
 
-        List<PlayerRow> players = game.activePlayers().stream()
-                .map(p -> new PlayerRow(
-                        p.getId(),
-                        p.getNickname(),
-                        p.getPoints(),
-                        round != null && round.getLeader().getId().equals(p.getId()),
-                        me.isPresent() && me.get().getId().equals(p.getId())))
+        List<Player> activePlayers = game.activePlayers();
+        List<PlayerRow> players = IntStream.range(0, activePlayers.size())
+                .mapToObj(i -> {
+                    Player p = activePlayers.get(i);
+                    return new PlayerRow(
+                            p.getId(),
+                            p.getNickname(),
+                            p.getPoints(),
+                            round != null && round.getLeader().getId().equals(p.getId()),
+                            me.isPresent() && me.get().getId().equals(p.getId()),
+                            i % PLAYER_COLOR_COUNT + 1);
+                })
                 .toList();
 
         boolean isLeader = me.isPresent() && round != null && round.getLeader().getId().equals(me.get().getId());
@@ -158,9 +166,15 @@ public record GameViewModel(
                     .sorted(Comparator.comparing(Player::getNickname))
                     .map(Player::getNickname)
                     .toList();
-            finalStandings = game.activePlayers().stream()
+            List<Player> sortedByPoints = game.activePlayers().stream()
                     .sorted(Comparator.comparingInt(Player::getPoints).reversed())
-                    .map(p -> new PlayerRow(p.getId(), p.getNickname(), p.getPoints(), false, me.isPresent() && me.get().getId().equals(p.getId())))
+                    .toList();
+            finalStandings = IntStream.range(0, sortedByPoints.size())
+                    .mapToObj(i -> {
+                        Player p = sortedByPoints.get(i);
+                        return new PlayerRow(p.getId(), p.getNickname(), p.getPoints(), false,
+                                me.isPresent() && me.get().getId().equals(p.getId()), i % PLAYER_COLOR_COUNT + 1);
+                    })
                     .toList();
         }
 
